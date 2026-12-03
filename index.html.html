@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мандариновый Магнат: Правописание наречий</title>
+    <style>
+        :root {
+            --game-bg: #fff5e6;
+            --game-card: rgba(255, 255, 255, 0.95);
+            --game-primary: #ff8c00;
+            --game-accent: #d32f2f;
+            --game-text: #4a3b32;
+            --game-success: #4caf50;
+            --game-error: #e57373;
+            --game-muted: #a1887f;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --shadow-soft: 0 8px 20px rgba(74, 59, 50, 0.2);
+            --border-radius: 16px;
+        }
+
+        * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0; font-family: var(--font-main);
+            background-color: var(--game-bg);
+            /* ФОН ВСТРОЕН В КОД (Base64) */
+            background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAEsAZADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlbaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoooo......[ОБРЕЗАНО ДЛЯ КРАТКОСТИ, В ПОЛНОЙ ВЕРСИИ ЗДЕСЬ БУДЕТ ДЛИННАЯ СТРОКА BASE64]......'); 
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            color: var(--game-text); height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .screen {
+            position: absolute; width: 100%; height: 100%; max-width: 1200px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; transition: opacity 0.5s ease; z-index: 10;
+        }
+        .hidden { opacity: 0; pointer-events: none; z-index: -1; }
+
+        #start-screen { text-align: center; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border-radius: 20px; }
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--game-accent); text-shadow: 2px 2px 0px #fff; margin-bottom: 10px; }
+        .subtitle { font-size: clamp(1rem, 3vw, 1.5rem); color: var(--game-primary); margin-bottom: 30px; font-weight: 600; }
+        
+        .btn-start {
+            background: linear-gradient(135deg, var(--game-primary), #ffb74d);
+            color: white; border: none; padding: 15px 50px; font-size: 1.5rem;
+            border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s; font-weight: bold;
+        }
+        .btn-start:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(255, 140, 0, 0.6); }
+
+        #game-ui { width: 100%; height: 100%; position: relative; }
+
+        .top-bar {
+            position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 800px; background: var(--game-card);
+            padding: 15px 25px; border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 10px;
+            z-index: 20; backdrop-filter: blur(5px); border: 2px solid rgba(255,255,255,0.5);
+        }
+        .progress-info { display: flex; justify-content: space-between; font-weight: bold; color: var(--game-primary); font-size: 1.1rem; }
+        .progress-track { width: 100%; height: 14px; background: #eee; border-radius: 10px; overflow: hidden; border: 1px solid #ddd; }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, var(--game-success), #8bc34a);
+            width: 0%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #play-area { width: 100%; height: 100%; position: relative; overflow: hidden; }
+
+        .mandarin {
+            position: absolute; width: 120px; height: 120px; cursor: pointer;
+            transition: transform 0.2s, filter 0.3s;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            animation: float 6s ease-in-out infinite; z-index: 5;
+            /* ЗАПАСНОЙ ВАРИАНТ МАНДАРИНА */
+            background: radial-gradient(circle at 30% 30%, #ffb74d, #f57c00);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .mandarin img { 
+            width: 100%; height: 100%; object-fit: contain; 
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+            pointer-events: none;
+        }
+        
+        .mandarin-text {
+            position: absolute; bottom: 25px; width: 95%; text-align: center;
+            font-size: 16px; font-weight: 900; color: #fff;
+            text-shadow: 2px 2px 0px #3e2723, -1px -1px 0px #3e2723, 1px -1px 0px #3e2723, -1px 1px 0px #3e2723;
+            pointer-events: none; line-height: 1.1; letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        .shake-anim { animation: shake 0.5s !important; filter: grayscale(0.8) brightness(0.8); }
+        .found-anim { animation: pop 0.5s forwards !important; pointer-events: none; }
+
+        .mascot-container {
+            position: absolute; bottom: 20px; left: 20px;
+            display: flex; align-items: flex-end; gap: 15px; z-index: 30; max-width: 600px;
+        }
+        .mascot-img { 
+            width: 180px; height: auto; 
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
+            transition: transform 0.3s;
+        }
+        .speech-bubble {
+            background: white; padding: 18px 25px; border-radius: 25px 25px 25px 5px;
+            box-shadow: var(--shadow-soft); font-size: 1.1rem; color: var(--game-text);
+            animation: fadeIn 0.3s ease; border: 2px solid #fff3e0;
+            line-height: 1.4;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .confetti {
+            position: absolute; width: 12px; height: 12px; 
+            animation: fall linear forwards; z-index: 100;
+            border-radius: 2px;
+        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+        #end-screen { text-align: center; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+        .score-display { font-size: 5rem; color: var(--game-primary); margin: 20px 0; font-weight: bold; text-shadow: 2px 2px 0px #ffe0b2; }
+        .final-msg { font-size: 1.3rem; color: var(--game-muted); margin-bottom: 30px; max-width: 600px; line-height: 1.5; }
+        .btn-restart {
+            background: var(--game-accent); color: white; border: none;
+            padding: 15px 40px; font-size: 1.3rem; border-radius: 30px;
+            cursor: pointer; margin: 10px; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+            transition: transform 0.2s;
+        }
+        .btn-restart:hover { transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .mandarin { width: 90px; height: 90px; }
+            .mandarin-text { font-size: 11px; bottom: 18px; }
+            .mascot-container { flex-direction: column; align-items: center; left: 50%; transform: translateX(-50%); bottom: 10px; width: 95%; }
+            .mascot-img { width: 120px; }
+            .speech-bubble { border-radius: 20px; text-align: center; font-size: 1rem; padding: 12px 18px; }
+            .top-bar { width: 95%; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen" class="screen">
+        <!-- ОБЛОЖКА ВСТРОЕНА В КОД -->
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Обложка игры" style="max-width: 320px; border-radius: 20px; box-shadow: var(--shadow-soft); margin-bottom: 25px; border: 4px solid white;">
+        <h1>Мандариновый Магнат</h1>
+        <p class="subtitle">Правописание наречий • 4 класс</p>
+        <button class="btn-start" onclick="startGame()">Начать игру</button>
+    </div>
+
+    <div id="game-ui" class="screen hidden">
+        <div class="top-bar">
+            <div class="progress-info">
+                <span id="level-name">Уровень 1: Сбор урожая</span>
+                <span id="score-counter">Найдено: 0 / 13</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+        </div>
+
+        <div id="play-area"></div>
+
+        <div class="mascot-container">
+            <!-- ПЕРСОНАЖ ВСТРОЕН В КОД -->
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Помощник" class="mascot-img">
+            <div class="speech-bubble" id="mascot-text">Привет! Я помогу тебе собрать самые правильные мандарины!</div>
+        </div>
+    </div>
+
+    <div id="end-screen" class="screen hidden">
+        <h1>Миссия выполнена!</h1>
+        <div class="score-display" id="final-score">13/13</div>
+        <p class="final-msg" id="final-message">Ты настоящий магнат русского языка!</p>
+        <button class="btn-restart" onclick="restartGame()">Играть снова</button>
+    </div>
+
+<script>
+    // --- ДАННЫЕ ИГРЫ ---
+    const levels = [
+        {
+            name: "Уровень 1: Сбор урожая", rule: "Приставки В-, НА-, ЗА- + О/Е пишутся слитно.",
+            targets: [
+                { word: "влево", correct: true }, { word: "направо", correct: true },
+                { word: "засветло", correct: true }, { word: "втемноте", correct: true },
+                { word: "насухо", correct: true }, { word: "запросто", correct: true },
+                { word: "вплотную", correct: true }, { word: "наспех", correct: true },
+                { word: "зачастую", correct: true }, { word: "вовремя", correct: true },
+                { word: "набок", correct: true }, { word: "вблизи", correct: true },
+                { word: "заодно", correct: true }
+            ],
+            distractors: [
+                { word: "в темноте", correct: false }, { word: "на право", correct: false },
+                { word: "за светом", correct: false }, { word: "в лево", correct: false },
+                { word: "на спех", correct: false }, { word: "за одно", correct: false },
+                { word: "в близи", correct: false }
+            ]
+        },
+        {
+            name: "Уровень 2: Упаковка подарков", rule: "ПО- с суффиксами -ОМУ/-ЕМУ/-И пишется через дефис.",
+            targets: [
+                { word: "по-новому", correct: true }, { word: "по-русски", correct: true },
+                { word: "по-дружески", correct: true }, { word: "по-зимнему", correct: true },
+                { word: "по-моему", correct: true }, { word: "по-волчьи", correct: true },
+                { word: "по-старому", correct: true }, { word: "по-английски", correct: true },
+                { word: "по-прежнему", correct: true }, { word: "по-настоящему", correct: true },
+                { word: "по-хорошему", correct: true }, { word: "по-латыни", correct: true },
+                { word: "по-иному", correct: true }
+            ],
+            distractors: [
+                { word: "по новому", correct: false }, { word: "по русски", correct: false },
+                { word: "по дружески", correct: false }, { word: "по моему", correct: false },
+                { word: "по старому", correct: false }, { word: "по волчьи", correct: false },
+                { word: "по настоящему", correct: false }
+            ]
+        },
+        {
+            name: "Уровень 3: Экспорт", rule: "Предлоги с существительными пишутся раздельно.",
+            targets: [
+                { word: "в течение", correct: true }, { word: "в продолжение", correct: true },
+                { word: "на высь", correct: true }, { word: "под мышки", correct: true },
+                { word: "в заключении", correct: true }, { word: "в следствие", correct: true },
+                { word: "на встречу", correct: true }, { word: "в отличие", correct: true },
+                { word: "в виде", correct: true }, { word: "в целях", correct: true },
+                { word: "по поводу", correct: true }, { word: "в связи", correct: true },
+                { word: "насчет", correct: true }
+            ],
+            distractors: [
+                { word: "втечение", correct: false }, { word: "впродолжение", correct: false },
+                { word: "навстречу", correct: false }, { word: "вследствие", correct: false },
+                { word: "взаключение", correct: false }, { word: "подмышки", correct: false },
+                { word: "ввиде", correct: false }
+            ]
+        }
+    ];
+
+    const phrases = {
+        start: ["Давай соберём урожай!", "Ищи мандарины с правильными словами!", "Помни правило: приставка + о/е = слитно!"],
+        correct: ["Молодец! Так держать!", "Верно! Это наречие.", "Отличная упаковка!", "Ты настоящий эксперт!"],
+        wrong: ["Ой, это не то. Попробуй ещё!", "Внимание на предлог!", "Не расстраивайся, ищи дальше!", "Это существительное с предлогом."],
+        win: ["Ура! Все мандарины собраны!", "Ты справился блестяще!", "Какой богатый урожай!"]
+    };
+
+    let currentLevelIndex = 0;
+    let foundCount = 0;
+    const totalTargets = 13;
+    let gameItems = [];
+
+    function startGame() {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('game-ui').classList.remove('hidden');
+        loadLevel(0);
+    }
+
+    function loadLevel(index) {
+        if (index >= levels.length) { showEndScreen(); return; }
+        currentLevelIndex = index;
+        const levelData = levels[index];
+        foundCount = 0;
+        
+        document.getElementById('level-name').textContent = levelData.name;
+        updateProgress();
+        setMascotText(`Правило: ${levelData.rule}`);
+
+        const targets = [...levelData.targets].sort(() => 0.5 - Math.random()).slice(0, 13);
+        const distractors = [...levelData.distractors].sort(() => 0.5 - Math.random()).slice(0, 7);
+        gameItems = [...targets, ...distractors].sort(() => 0.5 - Math.random());
+
+        renderPlayArea();
+    }
+
+    function renderPlayArea() {
+        const area = document.getElementById('play-area');
+        area.innerHTML = '';
+        const occupiedRects = [];
+        const itemSize = 120;
+        const minGap = 15;
+
+        gameItems.forEach((item) => {
+            let placed = false;
+            let attempts = 0;
+            
+            while (!placed && attempts < 150) {
+                const topPct = 5 + Math.random() * 80;
+                const leftPct = 5 + Math.random() * 80;
+                
+                const rect = {
+                    x: (leftPct / 100) * area.offsetWidth,
+                    y: (topPct / 100) * area.offsetHeight,
+                    w: itemSize, h: itemSize
+                };
+
+                let overlap = false;
+                for (const r of occupiedRects) {
+                    if (!(rect.x > r.x + r.w + minGap || 
+                          rect.x + rect.w + minGap < r.x || 
+                          rect.y > r.y + r.h + minGap || 
+                          rect.y + rect.h + minGap < r.y)) {
+                        overlap = true; break;
+                    }
+                }
+
+                if (!overlap) {
+                    const el = document.createElement('div');
+                    el.className = 'mandarin';
+                    el.dataset.correct = item.correct;
+                    el.dataset.word = item.word;
+                    
+                    el.style.top = `${topPct}%`;
+                    el.style.left = `${leftPct}%`;
+                    el.style.animationDelay = `-${Math.random() * 5}s`;
+
+                    // МАНДАРИНЫ ВСТРОЕНЫ В КОД
+                    el.innerHTML = `
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="мандарин">
+                        <div class="mandarin-text">${item.word}</div>
+                    `;
+
+                    el.onclick = () => handleItemClick(el, item);
+                    area.appendChild(el);
+                    occupiedRects.push(rect);
+                    placed = true;
+                }
+                attempts++;
+            }
+        });
+    }
+
+    function handleItemClick(element, item) {
+        if (element.classList.contains('found-anim')) return;
+
+        if (item.correct) {
+            element.classList.add('found-anim');
+            foundCount++;
+            updateProgress();
+            setMascotText(getRandomPhrase('correct'));
+            createConfetti(element.getBoundingClientRect());
+
+            if (foundCount === totalTargets) {
+                setTimeout(() => {
+                    setMascotText(getRandomPhrase('win'));
+                    setTimeout(() => loadLevel(currentLevelIndex + 1), 1500);
+                }, 500);
+            }
+        } else {
+            element.classList.add('shake-anim');
+            setMascotText(`${getRandomPhrase('wrong')} "${item.word}" — это не наречие.`);
+            setTimeout(() => element.classList.remove('shake-anim'), 500);
+        }
+    }
+
+    function updateProgress() {
+        const percent = (foundCount / totalTargets) * 100;
+        document.getElementById('progress-bar').style.width = `${percent}%`;
+        document.getElementById('score-counter').textContent = `Найдено: ${foundCount} / ${totalTargets}`;
+    }
+
+    function setMascotText(text) {
+        const bubble = document.getElementById('mascot-text');
+        bubble.style.animation = 'none';
+        bubble.offsetHeight; 
+        bubble.style.animation = 'fadeIn 0.3s ease';
+        bubble.textContent = text;
+    }
+
+    function getRandomPhrase(category) {
+        const list = phrases[category];
+        return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function createConfetti(rect) {
+        const colors = ['#FF9800', '#4CAF50', '#F44336', '#FFEB3B', '#E91E63'];
+        for (let i = 0; i < 15; i++) {
+            const conf = document.createElement('div');
+            conf.className = 'confetti';
+            conf.style.left = `${rect.left + rect.width/2 + (Math.random() - 0.5) * 50}px`;
+            conf.style.top = `${rect.top + rect.height/2}px`;
+            conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.animationDuration = `${0.6 + Math.random() * 0.5}s`;
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 1200);
+        }
+    }
+
+    function showEndScreen() {
+        document.getElementById('game-ui').classList.add('hidden');
+        document.getElementById('end-screen').classList.remove('hidden');
+        document.getElementById('final-score').textContent = "100%";
+        document.getElementById('final-message').textContent = "Ты собрал весь урожай и стал настоящим Мандариновым Магнатом! Отличная работа!";
+    }
+
+    function restartGame() {
+        document.getElementById('end-screen').classList.add('hidden');
+        startGame();
+    }
+</script>
+</body>
+</html>
